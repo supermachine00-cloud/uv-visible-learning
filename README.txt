@@ -15,3 +15,5 @@ V12 updates:
 - Added hero banner image with rounded frame on main page.
 - Worksheet 3 accepts wavelength answers 510 or 511 nm.
 - Included score sheet template: เก็บคะแนนแผนการเรียนรู้ที่ 1.xlsx
+
+V13: Google Sheets integration; configure sync-config.js and deploy Apps Script from separate file.
