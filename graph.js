@@ -51,7 +51,7 @@
  const questions=[
   {q:'แกน X ของกราฟแสดงข้อมูลอะไร?',h:'สังเกตชื่อแกนแนวนอนใต้กราฟ',choices:['ความยาวคลื่น (Wavelength, nm)','ค่าการดูดกลืนแสง (Absorbance)','ความเข้มข้นของสาร'],correct:0,ex:'แกน X คือ Wavelength มีหน่วยเป็น nm'},
   {q:'แกน Y ของกราฟแสดงข้อมูลอะไร?',h:'สังเกตชื่อแกนแนวตั้งทางซ้าย',choices:['อุณหภูมิ','ค่าการดูดกลืนแสง (Absorbance)','ความยาวคลื่น'],correct:1,ex:'แกน Y คือ Absorbance (ไม่มีหน่วย)'},
-  {q:'คลิกจุดสูงสุดบนกราฟเพื่อเลือก λmax',h:'เลื่อนเมาส์จะเห็นจุดและค่า จากนั้นคลิกใกล้ยอดกราฟ คำตอบต้องตรง 510 nm เท่านั้น หรือกรอกค่าด้านล่าง',point:true,ex:'จุดสูงสุดของกราฟจำลองอยู่ใกล้ 510 nm จึงได้ λmax ≈ 510 nm'},
+  {q:'คลิกจุดสูงสุดบนกราฟเพื่อเลือก λmax',h:'เลื่อนเมาส์จะเห็นจุดและค่า จากนั้นคลิกใกล้ยอดกราฟ คำตอบยอมรับ 510 หรือ 511 nm และสามารถกรอกค่าด้านล่างได้',point:true,ex:'จุดสูงสุดของกราฟจำลองอยู่ใกล้ 510–511 nm จึงยอมรับคำตอบ λmax เป็น 510 หรือ 511 nm'},
   {q:'ตำแหน่งความยาวคลื่นที่สารดูดกลืนแสงสูงสุด เรียกว่าอะไร?',h:'เลือกชื่อที่ถูกต้อง',choices:['%Transmittance','λmax (Lambda max)','Calibration curve'],correct:1,ex:'λmax คือความยาวคลื่นที่มีการดูดกลืนแสงสูงสุด'}
  ];
  let idx=0,answered=false,score=0,logs=[];
@@ -63,7 +63,7 @@
   $('feedback').hidden=true;$('next').hidden=true;$('answer-area').replaceChildren();
   cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');$('selected-label').textContent='ยังไม่ได้เลือกจุด';
   if(q.point){
-    const hint=document.createElement('p');hint.className='hint';hint.textContent='เลือกค่าให้ตรง 510 nm พอดี (ไม่ใช้ช่วงค่าคลาดเคลื่อน) เลื่อนเมาส์อ่านค่าก่อนคลิก หรือกรอกเลขในช่องด้านล่าง';
+    const hint=document.createElement('p');hint.className='hint';hint.textContent='เลือกค่าให้ตรง 510 หรือ 511 nm เลื่อนเมาส์อ่านค่าก่อนคลิก หรือกรอกเลขในช่องด้านล่าง';
     const form=document.createElement('form');form.className='point-answer';form.innerHTML='<label for="wavelength">ความยาวคลื่น</label><input id="wavelength" type="number" min="350" max="700" step="1" placeholder="เช่น 505" required><span>nm</span><button class="primary" type="submit">ตรวจคำตอบ</button>';
     form.addEventListener('submit',e=>{e.preventDefault();setPoint(Number($('wavelength').value))});
     $('answer-area').append(hint,form);
@@ -73,7 +73,7 @@
     $('answer-area').appendChild(wrap);
   }
  }
- function setPoint(w){if(answered||!Number.isFinite(w)||w<350||w>700)return;marker(w);check(w===510,`${w} nm`)}
+ function setPoint(w){if(answered||!Number.isFinite(w)||w<350||w>700)return;marker(w);check(w===510||w===511,`${w} nm`)}
  function check(ok,value,button){
   if(answered)return;answered=true;const q=questions[idx];if(ok)score++;
   logs.push({q:q.q,ok,value});
@@ -83,7 +83,7 @@
   const feedback=$('feedback');feedback.hidden=false;feedback.className=`feedback ${ok?'ok':'no'}`;
   feedback.textContent=`${ok?'✓ ถูกต้อง (+1 คะแนน)':'✕ ยังไม่ถูก (0 คะแนน)'} — ${q.ex}`;
   $('next').textContent=idx===3?'ดูผลคะแนน →':'ข้อต่อไป →';$('next').hidden=false;
-  if(idx===2)$('lambda-hint').innerHTML='λ<sub>max</sub> ≈ 510 nm';
+  if(idx===2)$('lambda-hint').innerHTML='λ<sub>max</sub> ≈ 510–511 nm';
  }
  $('next').addEventListener('click',()=>{idx++;if(idx<4)render();else results()});
  function results(){

@@ -9,3 +9,9 @@ UV–Visible Interactive Learning V11
 ไทม์ไลน์แสดงขั้นตอนเสร็จแล้วและคะแนนของกิจกรรม โดยใช้ localStorage ในเบราว์เซอร์เครื่องเดียว ไม่ส่งข้อมูลไปยังระบบอาจารย์ และไม่ใช่ระบบล็อกอินจริง
 หากต้องการล้างสถานะ กดปุ่มล้างข้อมูลจากหน้าแรก
 สำคัญ: ก่อนใช้กับนักศึกษาจริง ให้ผู้สอนตรวจชุดข้อสอบและตั้งค่าระบบจัดเก็บข้อมูลอย่างปลอดภัย
+
+
+V12 updates:
+- Added hero banner image with rounded frame on main page.
+- Worksheet 3 accepts wavelength answers 510 or 511 nm.
+- Included score sheet template: เก็บคะแนนแผนการเรียนรู้ที่ 1.xlsx
