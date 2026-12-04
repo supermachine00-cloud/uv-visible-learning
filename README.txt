@@ -17,3 +17,12 @@ V12 updates:
 - Included score sheet template: เก็บคะแนนแผนการเรียนรู้ที่ 1.xlsx
 
 V13: Google Sheets integration; configure sync-config.js and deploy Apps Script from separate file.
+
+
+V14 update:
+- Highest score per activity remains in browser upon retake (same V13 localStorage key to retain prior progress).
+- Apps Script V14 must be deployed as a NEW VERSION of the existing deployment to preserve /exec URL. Server also takes max(existing,incoming).
+- Worksheet 4 equation appears in the graph header only after Display Equation; R² only after its own button.
+- Worksheet 3 no longer reveals the answer before the question is attempted.
+- Worksheet 1 vocabulary word enlarged.
+- IMPORTANT: sync-config.js in distributed ZIP has a blank endpoint. Retain/copy your already configured real /exec URL from your local V13 sync-config.js before updating GitHub.

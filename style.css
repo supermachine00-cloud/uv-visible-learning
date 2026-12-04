@@ -14,3 +14,6 @@
 .nav-link.nav-primary:hover{background:#10588f}
 @media(max-width:520px){.finish-nav{justify-content:stretch}.finish-nav .nav-link{flex:1}}
 .back-to-index{display:inline-block;margin:0 0 4px;color:#176db0;text-decoration:none;font-weight:700}
+
+/* V14: emphasize matching vocabulary term */
+#quiz #term{font-size:clamp(2rem,4vw,2.7rem);line-height:1.25;font-weight:800;letter-spacing:-.015em;margin:14px 0 22px;color:#153a5b}
